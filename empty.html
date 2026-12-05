@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Manual Staff Blox Dog</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme: dark;
+  --bg:#000000; --surface:#0c0c0c; --line:#262626; --line-2:#363636;
+  --text:#ededed; --muted:#9a9a9a; --faint:#5c5c5c; --white:#ffffff;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+html{scroll-behavior:smooth;scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:inherit}
+body{
+  margin:0;background:var(--bg);color:var(--text);
+  font-family:"Instrument Sans",system-ui,-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;
+  font-size:17px;line-height:1.5;-webkit-font-smoothing:antialiased;
+}
+.wrap{max-width:860px;margin:0 auto;padding:0 24px}
+
+header{padding:88px 0 48px;border-bottom:1px solid var(--line)}
+h1{
+  margin:0;font-weight:700;letter-spacing:-.045em;line-height:.95;
+  font-size:clamp(44px,10vw,96px);color:var(--white);
+}
+h1 span{color:var(--faint)}
+.lead{margin:24px 0 0;max-width:46ch;color:var(--muted);font-size:19px}
+
+.notice{
+  margin:36px 0 0;padding:20px 24px;background:var(--surface);
+  border:1px solid var(--line);border-left:3px solid var(--white);border-radius:4px;
+}
+.notice p{margin:0}
+.notice strong{color:var(--white);font-weight:600}
+
+nav{
+  position:sticky;top:env(safe-area-inset-top,0px);z-index:5;
+  background:rgba(0,0,0,.88);backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+}
+nav .wrap{display:flex;gap:4px;overflow-x:auto;padding-top:10px;padding-bottom:10px;scrollbar-width:none}
+nav .wrap::-webkit-scrollbar{display:none}
+nav a{
+  flex:none;padding:6px 14px;border-radius:999px;color:var(--muted);
+  text-decoration:none;font-size:14px;font-weight:500;border:1px solid transparent;
+  transition:color .15s,border-color .15s;
+}
+nav a:hover,nav a:focus-visible{color:var(--white);border-color:var(--line-2);outline:none}
+
+section{padding:48px 0 2px}
+section>h2{margin:0 0 4px;font-size:28px;font-weight:600;letter-spacing:-.02em;color:var(--white)}
+section>.sub{margin:0 0 6px;color:var(--faint);font-size:15px}
+
+.item{padding:16px 0;border-bottom:1px solid var(--line)}
+.item:last-child{border-bottom:0}
+.item h3{margin:0 0 2px;font-size:19px;font-weight:600;color:var(--white)}
+.item h3 small{font-size:13px;font-weight:500;color:var(--faint);margin-left:8px}
+.desc{margin:0 0 8px;color:var(--faint);font-size:15px}
+
+.steps{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:3px}
+.steps li{display:flex;align-items:baseline;gap:10px;color:var(--muted)}
+.steps .e{flex:none;width:1.4em;text-align:center}
+.steps b{color:var(--text);font-weight:600}
+
+.note{margin:8px 0 0;color:var(--muted);max-width:64ch}
+.note b{color:var(--text);font-weight:600}
+
+.callout{
+  margin:12px 0 0;padding:16px 20px;background:var(--surface);
+  border:1px solid var(--line);border-radius:4px;color:var(--muted);
+}
+.callout h4{margin:0 0 4px;font-size:16px;font-weight:600;color:var(--white)}
+.callout p{margin:0 0 6px}
+.callout p:last-child{margin:0}
+.callout b{color:var(--text);font-weight:600}
+
+footer{margin-top:48px;padding:28px 0 56px;border-top:1px solid var(--line);color:var(--faint);font-size:14px}
+
+@media (max-width:560px){
+  header{padding:64px 0 36px}
+  section{padding-top:40px}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+.by{position:fixed;right:calc(16px + env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:20;padding:6px 14px;background:rgba(12,12,12,.92);border:1px solid var(--line-2);border-radius:999px;color:var(--muted);font-size:13px;font-weight:500;backdrop-filter:blur(8px);pointer-events:none}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <h1>📘 Manual<br><span>Staff Blox Dog</span></h1>
+    <p class="lead">Manual oficial del staff. Lee con atención cada sanción antes de aplicarla y úsala con criterio.</p>
+    <div class="notice">
+      <p><strong>⚠️ Atención:</strong> cualquier mal uso del sistema puede resultar en <strong>warn, strike o demote</strong>.</p>
+    </div>
+  </div>
+</header>
+
+<nav aria-label="Secciones">
+  <div class="wrap">
+    <a href="#advertencias">⚖️ Advertencias</a>
+    <a href="#moderacion">💬 Comunicación y chat</a>
+    <a href="#respeto">🧠 Discusiones y respeto</a>
+    <a href="#comercio">🔄 Comercio y mercado</a>
+    <a href="#soporte">🎫 Soporte y formularios</a>
+    <a href="#seguridad">🚨 Seguridad grave</a>
+  </div>
+</nav>
+
+<main class="wrap">
+
+  <section id="advertencias">
+    <h2>⚖️ Sistema de advertencias</h2>
+    <div class="item">
+      <h3>📋 Sistema base</h3>
+      <p class="desc">Orden en el que se aplican las sanciones.</p>
+      <ul class="steps">
+        <li><span class="e">1️⃣</span><span><b>1/2</b> · Primera advertencia</span></li>
+        <li><span class="e">2️⃣</span><span><b>2/2</b> · Segunda advertencia</span></li>
+        <li><span class="e">🔇</span><span>Si vuelve a cometer la falta (y ninguna adv es de un día anterior) → <b>procede mute</b></span></li>
+      </ul>
+    </div>
+    <div class="item">
+      <h3>🔁 Reinicio de advertencias</h3>
+      <p class="desc">Las advertencias no se acumulan para siempre.</p>
+      <ul class="steps">
+        <li><span class="e">🌅</span><span>Las advertencias se reinician <b>todos los días</b>.</span></li>
+      </ul>
+      <div class="callout">
+        <h4>💡 Ejemplo</h4>
+        <p>Si das 1/2 hoy y 2/2 ese mismo día, ambas están bien dadas y si vuelve a cometer la falta ese día, procede el mute.</p>
+        <p>Pero si la primera advertencia es de ayer, ya se reinició: el conteo vuelve a empezar y debes dar 1/2 otra vez.</p>
+        <p><b>Solo puedes aplicar el mute si todas las advertencias son del mismo día.</b></p>
+      </div>
+    </div>
+      <div class="item">
+      <h3>⏱️ Mutes de referencia en el chat</h3>
+      <ul class="steps">
+        <li><span class="e">🗣️</span><span>Peleas: <b>15m–30m</b>. Si escala mucho, <b>1h</b> a todos los involucrados.</span></li>
+        <li><span class="e">🔔</span><span>Pings innecesarios a superiores: <b>30m</b> tras las dos advertencias.</span></li>
+        <li><span class="e">🔀</span><span>Desvío de canales: solo si se desvía <b>más de 2 veces</b>.</span></li>
+      </ul>
+      <p class="note">🫣 En Crosstrade: advertencia verbal → si reincide, warn y mute → a la tercera, ban.</p>
+    </div>
+  </section>
+
+  <section id="moderacion">
+    <h2>💬 Comunicación y chat</h2>
+    <p class="sub">Faltas que afectan la lectura y el ambiente del chat.</p>
+    <div class="item">
+      <h3>🔁 Spam (mensajes repetidos)</h3>
+      <p class="desc">Enviar el mismo mensaje varias veces seguidas.</p>
+      <ul class="steps"><li><span class="e">⚠️</span><span>4 mensajes iguales → <b>adv 1/2</b></span></li><li><span class="e">🔇</span><span>Si continúa → <b>mute 30m</b></span></li><li><span class="e">🔇</span><span>Spam excesivo → <b>mute 30m–45m</b></span></li><li><span class="e">🚫</span><span>Muy grave → <b>mute 1h</b></span></li></ul>
+    </div>
+    <div class="item">
+      <h3>📚 Spam walltext</h3>
+      <p class="desc">Bloques de texto excesivamente largos, repetitivos o desproporcionados que saturan la lectura.</p>
+      <ul class="steps"><li><span class="e">⚠️</span><span><b>Warn</b> o <b>Timeout 1h</b></span></li><li><span class="e">🔇</span><span>Reincidencia → <b>Timeout 24h</b></span></li></ul>
+    </div>
+    <div class="item">
+      <h3>🌊 Flood</h3>
+      <p class="desc">Saturar el chat con muchos mensajes cortos, emojis, stickers o comandos de bots en pocos segundos.</p>
+      <ul class="steps"><li><span class="e">🧹</span><span>Borrado masivo de mensajes</span></li><li><span class="e">🔇</span><span><b>Timeout 2h–6h</b></span></li></ul>
+    </div>
+    <div class="item">
+      <h3>📣 Spam / Autopromoción</h3>
+      <p class="desc">Enlaces externos, invitaciones a otros servidores o redes sociales sin permiso previo.</p>
+      <ul class="steps"><li><span class="e">🧹</span><span>Eliminar el mensaje + <b>Timeout 12h</b></span></li><li><span class="e">🔨</span><span>Reincidencia o spam masivo por MD → <b>ban permanente</b></span></li></ul>
+    </div>
+    <div class="item">
+      <h3>🔀 Desvío de canales</h3>
+      <p class="desc">Hablar de temas que no corresponden al canal.</p>
+      <ul class="steps"><li><span class="e">🔢</span><span>Solo si se desvía <b>más de 2 veces</b></span></li><li><span class="e">⚠️</span><span><b>Adv 1/2</b> → <b>adv 2/2</b></span></li><li><span class="e">🔇</span><span>Si continúa → <b>mute</b></span></li></ul>
+    </div>
+  </section>
+
+  <section id="respeto">
+    <h2>🧠 Discusiones y respeto</h2>
+    <p class="sub">Conflictos y faltas de respeto entre miembros.</p>
+    <div class="item">
+      <h3>🗣️ Discusiones / Peleas</h3>
+      <p class="desc">Conflictos entre miembros dentro del chat.</p>
+      <ul class="steps"><li><span class="e">⚠️</span><span><b>Adv 1/2</b></span></li><li><span class="e">⚠️</span><span><b>Adv 2/2</b></span></li><li><span class="e">🔇</span><span>Si sobrepasa → <b>mute 15m–30m</b></span></li><li><span class="e">🔥</span><span>Si escala demasiado → <b>mute 1h</b> a todos los involucrados</span></li></ul>
+    </div>
+    <div class="item">
+      <h3>😡 Toxicidad / Faltas de respeto</h3>
+      <p class="desc">Insultos directos, acoso, provocaciones constantes, discriminación o lenguaje ofensivo hacia miembros o staff.</p>
+      <ul class="steps"><li><span class="e">🔇</span><span><b>Timeout 6h–24h</b> según gravedad</span></li><li><span class="e">🔨</span><span>Odio extremo o doxxing → <b>ban permanente directo</b></span></li></ul>
+    </div>
+    <div class="item">
+      <h3>👮 Insultos al staff <small>solo si es hacia ti</small></h3>
+      <p class="desc">Insultos dirigidos directamente hacia ti.</p>
+      <ul class="steps"><li><span class="e">⚠️</span><span><b>Adv 1/2</b></span></li><li><span class="e">⚠️</span><span><b>Adv 2/2</b></span></li><li><span class="e">🔇</span><span>Si sobrepasa → <b>mute 30m–45m</b></span></li></ul>
+      <p class="note">🤔 No sanciones si no sabes si hay confianza con otro staff.</p>
+    </div>
+    <div class="item">
+      <h3>😂 Reacciones ofensivas <small>solo si es hacia ti</small></h3>
+      <p class="desc">Reacciones usadas para burlarse de ti.</p>
+      <ul class="steps"><li><span class="e">⚠️</span><span><b>Adv 1/2</b></span></li></ul>
+    </div>
+  </section>
+
+  <section id="comercio">
+    <h2>🔄 Comercio y mercado</h2>
+    <p class="sub">Las faltas del trading, de menor a mayor gravedad.</p>
+    <div class="item">
+      <h3>💸 Crosstrade</h3>
+      <p class="desc">Intercambiar ítems, cuentas, servicios o monedas de Blox Dog o juegos externos por dinero real, criptomonedas o activos de plataformas no permitidas.</p>
+      <ul class="steps"><li><span class="e">🗣️</span><span>Primera vez → <b>advertencia verbal</b></span></li><li><span class="e">⚠️</span><span>Si reincide → <b>warn y mute</b></span></li><li><span class="e">🔨</span><span>A la tercera → <b>ban</b></span></li></ul>
+    </div>
+    <div class="item">
+      <h3>🔀 Desvío de canal en Crosstrade</h3>
+      <p class="desc">Usar el canal de Crosstrade para algo que no sea ofertar.</p>
+      <ul class="steps"><li><span class="e">⌨️</span><span>Con <b>comandos</b>: 1 comando es <b>adv 1/2 automático</b></span></li><li><span class="e">💬</span><span>Hablando sin ofertarle a alguien: <b>4 mensajes</b> → <b>adv 1/2</b>, y lo consiguiente</span></li></ul>
+    </div>
+    <div class="item">
+      <h3>🤡 Clowntrade</h3>
+      <p class="desc">Prácticas de burla o fraude de baja escala: manipular valores a propósito, ofertas falsas o troleo en negociaciones.</p>
+      <ul class="steps"><li><span class="e">🔇</span><span><b>Timeout 48h</b> o <b>Kick</b></span></li><li><span class="e">🔨</span><span>Estafa consumada → <b>ban permanente</b></span></li></ul>
+    </div>
+    <div class="item">
+      <h3>🕵️ Scam / Estafa</h3>
+      <p class="desc">Robo premeditado de ítems, cuentas o recursos con engaños, enlaces falsos (phishing) o suplantación de identidad.</p>
+      <ul class="steps"><li><span class="e">🔨</span><span><b>Ban permanente inmediato</b></span></li><li><span class="e">📋</span><span>Reporte en lista negra</span></li></ul>
+    </div>
+  </section>
+
+  <section id="soporte">
+    <h2>🎫 Soporte y formularios</h2>
+    <p class="sub">Abuso de los sistemas de ayuda del servidor.</p>
+    <div class="item">
+      <h3>🎪 Clownticket</h3>
+      <p class="desc">Tickets abiertos sin motivo: vacíos, bromas, insultos al staff o reportes falsos.</p>
+      <ul class="steps"><li><span class="e">🎫</span><span>Cierre inmediato + <b>Timeout 12h–24h</b></span></li><li><span class="e">🚫</span><span>Reincidencia → bloqueo de permisos para abrir tickets</span></li></ul>
+    </div>
+    <div class="item">
+      <h3>📄 Clownform</h3>
+      <p class="desc">Postulaciones o formularios con respuestas absurdas, troleo, contenido ofensivo o spam deliberado.</p>
+      <ul class="steps"><li><span class="e">🗑️</span><span>Rechazo y eliminación directa</span></li><li><span class="e">🔇</span><span><b>Timeout 24h</b> o <b>ban temporal</b> según gravedad</span></li></ul>
+    </div>
+    <div class="item">
+      <h3>🔔 Ping / Mención innecesaria <small>solo a superiores</small></h3>
+      <p class="desc">Etiquetar repetidamente a un superior del staff sin motivo urgente o cuando ya existe el canal de tickets.</p>
+      <ul class="steps"><li><span class="e">⚠️</span><span><b>Adv 1/2</b></span></li><li><span class="e">⚠️</span><span><b>Adv 2/2</b></span></li><li><span class="e">🔇</span><span>Si sobrepasa → <b>mute 30m</b></span></li></ul>
+    </div>
+  </section>
+
+  <section id="seguridad">
+    <h2>🚨 Seguridad grave</h2>
+    <p class="sub">Casos que ponen en riesgo el servidor.</p>
+    <div class="item">
+      <h3>👥 Evasión de sanción (alts)</h3>
+      <p class="desc">Usar cuentas secundarias para evadir un Timeout, Kick o Ban activo en la cuenta principal.</p>
+      <ul class="steps"><li><span class="e">🔨</span><span><b>Ban permanente</b> de la alt</span></li><li><span class="e">⏳</span><span>La sanción de la cuenta principal se extiende o se mantiene</span></li></ul>
+    </div>
+    <div class="item">
+      <h3>💥 Raid / Ataque coordinado</h3>
+      <p class="desc">Entrada masiva de usuarios o bots para destruir, saturar o sabotear los canales.</p>
+      <ul class="steps"><li><span class="e">🔨</span><span><b>Ban permanente inmediato</b> a todos los involucrados</span></li><li><span class="e">🐢</span><span>Modo lento y verificación alta</span></li></ul>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">⚠️ Advertencia · 🔇 Mute · 🚫 Sanción grave</div>
+</footer>
+
+<div class="by">by @btwyumi</div>
+</body>
+</html>
